@@ -9,6 +9,11 @@ export const routes: Routes = [
     },
     {
         path: '',
-        component: BasicCharacterList,
+        redirectTo: 'home',
+        pathMatch: 'full'
     },
+    {
+        path: 'home',
+        component: BasicCharacterList,
+    }
 ];

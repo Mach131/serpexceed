@@ -1,8 +1,8 @@
 import { Component, inject, OnInit, Renderer2, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterLink],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -10,7 +10,7 @@ import { RouterOutlet } from '@angular/router';
 export class App implements OnInit {
   protected readonly title = signal("Serp's Exceed Customs");
   protected readonly renderer2 = inject(Renderer2);
-
+  
   ngOnInit() {
     // Initialize theme on page load
     document.addEventListener('DOMContentLoaded', () => {

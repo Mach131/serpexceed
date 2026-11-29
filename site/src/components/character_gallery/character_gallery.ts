@@ -3,6 +3,8 @@ import { ActivatedRoute, RouterOutlet } from '@angular/router';
 import { getRepoPathContents } from '../../services/github';
 import { IMAGE_URL_PREFIX } from '../../constants';
 import { CUSTOM_DATA_MAP } from '../../combined_meta_json';
+import { MetaService } from '../../services/meta_service';
+import { first } from 'rxjs';
 
 @Component({
   imports: [RouterOutlet],
@@ -17,6 +19,10 @@ export class CharacterGallery implements OnInit {
 
   public character_name : string = ""
   public character_description : string = ""
+  private first_image_set = false;
+
+  constructor(private meta: MetaService) {
+  }
 
   ngOnInit() {
     const character_id = this.activatedRoute.snapshot.paramMap.get('id');
@@ -24,6 +30,11 @@ export class CharacterGallery implements OnInit {
     if (character_id) {
       setupImageLoader(this.renderer2, character_id, this.changeDetector, this);
     }
+  }
+
+  public updateMeta(first_image : string) {
+    this.meta.updateTitle(this.character_name);
+    this.meta.updateMetaInfo(this.character_description, first_image);
   }
 }
 
@@ -60,7 +71,8 @@ function setupImageLoader(renderer2 : Renderer2, character_id : string, change_d
           }
         });
 
-        var sorted_paths = image_path_names.sort((p1, p2) => _getImageSortKey(p1, sort_order) - _getImageSortKey(p2, sort_order))
+        var sorted_paths = image_path_names.sort((p1, p2) => _getImageSortKey(p1, sort_order) - _getImageSortKey(p2, sort_order));
+        var first_image_set = false;
         for (const image_file of sorted_paths) {
           var img_element : HTMLImageElement = renderer2.createElement("img");
           img_element.src = image_file;
@@ -68,6 +80,11 @@ function setupImageLoader(renderer2 : Renderer2, character_id : string, change_d
           img_element.classList.add("card_image");
           img_element.onclick = ((elt) => {return () => elt.classList.toggle("full")})(img_element);
           image_thumbnails.appendChild(img_element);
+
+          if (!first_image_set) {
+            gallery.updateMeta(image_file);
+            first_image_set = true;
+          }
         }
     });
   }

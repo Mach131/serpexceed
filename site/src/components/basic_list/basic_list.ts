@@ -2,6 +2,7 @@ import { ChangeDetectorRef, Component, inject, OnInit, Renderer2 } from '@angula
 import { ActivatedRoute, RouterLink, RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { CUSTOM_DATA_MAP } from '../../combined_meta_json';
+import { MetaService } from '../../services/meta_service';
 
 @Component({
   imports: [RouterLink, RouterOutlet, CommonModule],
@@ -18,6 +19,11 @@ export class BasicCharacterList implements OnInit {
   public category_list = new Map();
 
   public category_order : string[] = [];
+
+  constructor(private meta: MetaService) {
+    meta.updateTitle();
+    meta.resetMetaInfo();
+  }
 
   ngOnInit() {
     for (const char_id in CUSTOM_DATA_MAP) {
