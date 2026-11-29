@@ -11,9 +11,7 @@ export class MetaService {
 
     constructor (
         private titleService: Title,
-        private meta: Meta,
-        private router: Router,
-        private activatedRoute: ActivatedRoute
+        private meta: Meta
     ) { }
 
     updateMetaInfo(description : string, imageLink : string) : void {
