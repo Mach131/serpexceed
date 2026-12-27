@@ -1,0 +1,16 @@
+{
+    "name": "Kaiser",
+    "description": "The latest incarnation of a legendary Nova warrior. Charges up power by attacking to transform into his unstoppable Final Form",
+    "category": "MapleStory",
+    "extra_cards": [
+        "cards/maplestory/_refs_and_normals/normals.png",
+        "cards/maplestory/_refs_and_normals/burstref_active.png"
+    ],
+    "sort_order": [
+        "kaiser_front.png",
+        "kaiser_back.png",
+        "kaiser_attacks.png",
+        "normals.png",
+        "burstref_active.png"
+    ]
+}
